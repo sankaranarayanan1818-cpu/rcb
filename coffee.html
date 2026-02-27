@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chill Coffee - Chennai's Best ☕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: #0a0a0a;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* HEAVY PARTICLE SYSTEM */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, #FF6B35 0%, #F7931E 50%, transparent 70%);
+            animation: particleFloat 20s linear infinite;
+            box-shadow: 0 0 20px rgba(255,107,53,0.8);
+        }
+
+        .particle:nth-child(odd) { background: radial-gradient(circle, #4ECDC4 0%, #44A08D 50%, transparent 70%); }
+        .particle:nth-child(3n) { background: radial-gradient(circle, #F9CA24 0%, #F0932B 50%, transparent 70%); }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(-100px) scale(1) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* LOGO ANIMATION - MAIN ATTRACTION */
+        .logo-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 100;
+            text-align: center;
+        }
+
+        .logo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 8rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #FF6B35, #4ECDC4, #45B7D1, #F9CA24, #F7931E, #FF6B35);
+            background-size: 600% 600%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: logoRainbow 3s ease infinite, logoFloat 6s ease-in-out infinite, logoPulse 2s ease-in-out infinite;
+            text-shadow: 0 0 60px rgba(255,255,255,0.5);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .logo::before {
+            content: '☕';
+            position: absolute;
+            left: -120px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 6rem;
+            animation: coffeeSpin 4s linear infinite;
+        }
+
+        .logo::after {
+            content: '☕';
+            position: absolute;
+            right: -120px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 6rem;
+            animation: coffeeSpin 4s linear infinite reverse;
+        }
+
+        @keyframes logoRainbow {
+            0%, 100% { background-position: 0% 50%; }
+            25% { background-position: 100% 50%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            33% { transform: translateY(-20px) translateX(10px); }
+            66% { transform: translateY(-10px) translateX(-10px); }
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes coffeeSpin {
+            from { transform: translateY(-50%) rotate(0deg); }
+            to { transform: translateY(-50%) rotate(360deg); }
+        }
+
+        /* CATCHY WORDS */
+        .catchy-phrases {
+            position: absolute;
+            width: 100%;
+            z-index: 50;
+        }
+
+        .phrase {
+            position: absolute;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 0 30px rgba(255,255,255,0.8);
+            opacity: 0;
+            animation: phraseAppear 8s infinite;
+        }
+
+        .phrase:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .phrase:nth-child(2) { top: 25%; right: 10%; animation-delay: 2s; }
+        .phrase:nth-child(3) { bottom: 30%; left: 15%; animation-delay: 4s; }
+        .phrase:nth-child(4) { bottom: 25%; right: 15%; animation-delay: 6s; }
+
+        @keyframes phraseAppear {
+            0% { opacity: 0; transform: translateY(50px) scale(0.8); }
+            10% { opacity: 1; transform: translateY(0) scale(1); }
+            12% { opacity: 1; transform: translateY(0) scale(1.1); }
+            90% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-50px) scale(0.8); }
+        }
+
+        /* STEAM EFFECT */
+        .steam-clouds {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .steam {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: steamRise 15s linear infinite;
+        }
+
+        .steam:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .steam:nth-child(2) { left: 30%; animation-delay: 3s; }
+        .steam:nth-child(3) { left: 60%; animation-delay: 6s; }
+        .steam:nth-child(4) { left: 80%; animation-delay: 9s; }
+
+        @keyframes steamRise {
+            0% {
+                top: 100vh;
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                top: -100px;
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* COFFEE POUR EFFECT */
+        .coffee-pour {
+            position: fixed;
+            top: 0;
+            right: 10%;
+            width: 4px;
+            height: 0;
+            background: linear-gradient(to bottom, #8B4513, #654321);
+            border-radius: 50%;
+            animation: pourCoffee 4s ease-in-out infinite;
+            z-index: 20;
+            box-shadow: 0 0 10px rgba(139,69,19,0.8);
+        }
+
+        @keyframes pourCoffee {
+            0%, 20% { height: 0; }
+            50% { height: 60vh; }
+            80%, 100% { height: 80vh; }
+        }
+
+        /* LOCATION & CTA */
+        .bottom-bar {
+            position: fixed;
+            bottom: 30px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 100;
+            color: #fff;
+        }
+
+        .location {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            opacity: 0.9;
+            animation: fadeInUp 2s ease-out 1s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #FF6B35, #F7931E);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(255,107,53,0.4);
+            transition: all 0.3s ease;
+            animation: buttonBounce 2s ease-in-out infinite;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255,107,53,0.6);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes buttonBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .logo { font-size: 4.5rem; }
+            .logo::before, .logo::after { font-size: 3.5rem; left: -80px; right: -80px; }
+            .phrase { font-size: 1.8rem; }
+            .location { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEAVY PARTICLE SYSTEM -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- STEAM CLOUDS -->
+    <div class="steam-clouds">
+        <div class="steam"></div>
+        <div class="steam"></div>
+        <div class="steam"></div>
+        <div class="steam"></div>
+    </div>
+
+    <!-- COFFEE POURING -->
+    <div class="coffee-pour"></div>
+
+    <!-- MAIN LOGO -->
+    <div class="logo-container">
+        <div class="logo">Chill Coffee</div>
+    </div>
+
+    <!-- CATCHY PHRASES -->
+    <div class="catchy-phrases">
+        <div class="phrase">🔥 CRAZIEST BREW IN TOWN 🔥</div>
+        <div class="phrase">✨ YOUR HAPPINESS IN A CUP ✨</div>
+        <div class="phrase">⚡ INSTANT ENERGY BOOST ⚡</div>
+        <div class="phrase">💎 CHENNAI'S #1 COFFEE 💎</div>
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="bottom-bar">
+        <div class="location">📍 Chennai's Chillest Coffee Spot</div>
+        <a href="https://chill-coffee-spot.netlify.app/" class="cta-button" target="_blank">VISIT US NOW ☕</a>
+    </div>
+
+    <script>
+        // CREATE 50 FLOATING PARTICLES
+        const particlesContainer = document.getElementById('particles');
+        for(let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.width = (Math.random() * 8 + 4) + 'px';
+            particle.style.height = particle.style.width;
+            particlesContainer.appendChild(particle);
+        }
+
+        // BUTTON HOVER EFFECT
+        document.querySelector('.cta-button').addEventListener('mouseenter', function() {
+            this.style.transform = 'scale(1.05) translateY(-3px)';
+        });
+        
+        document.querySelector('.cta-button').addEventListener('mouseleave', function() {
+            this.style.transform = '';
+        });
+    </script>
+</body>
+</html>
